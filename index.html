@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Spravato／TRD／自殺高風險 SDM 共享決策工具</title>
+<meta name="description" content="醫病共享決策互動式網頁工具，專為高雄市立凱旋醫院精神科醫師使用，協助頑固型憂鬱症（TRD）伴隨自殺高風險患者及其家屬進行共同決策。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="crisis-bar">
+  需要緊急協助？請立即撥打 24 小時安心專線 <b>1925</b>（依舊愛我）或前往最近急診室
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <span class="badge">高雄市立凱旋醫院 精神科｜醫病共享決策（SDM）</span>
+    <h1>Spravato／頑固型憂鬱症（TRD）／自殺高風險　共享決策輔助工具</h1>
+    <span class="sub">本平台並非特定藥品之商業推廣素材，所有資訊旨在促進醫病間之風險溝通與價值澄清</span>
+  </div>
+</header>
+
+<nav class="steps" id="stepnav"><div class="inner" id="stepnav-inner"></div></nav>
+
+<main>
+<div class="wrap">
+
+  <!-- 0 LANDING -->
+  <section class="page" data-step="0">
+    <div class="hero">
+      <span class="kicker">醫病共享決策輔助工具 ｜ 頑固型憂鬱症（TRD）</span>
+      <h2>治療選項共同討論</h2>
+      <p class="lead">辛苦了，走到這裡，對抗憂鬱症的過程一定非常不容易。這個網站是為了幫助您和您的家人，在面對病情遲遲未見好轉時，能與醫師一起討論未來的方向。</p>
+      <p>這 <strong>不是</strong> 在推銷特效藥，也 <strong>不能</strong> 取代醫師的診斷，更 <strong>不是</strong> 強迫您接受某種治療。我們希望透過這個工具，讓您清楚了解包括 <span class="em-blue">Spravato（速開朗）</span> 在內的各種選擇有什麼幫助、又有哪些副作用，並聽聽您心裡最在乎的是什麼。</p>
+
+      <h3>請選擇您的身分</h3>
+      <div class="identity">
+        <div class="id-card" onclick="setRole('病人')">
+          <div class="ic">🧑</div><div class="t">我是病人</div>
+          <div class="d">我想了解自己的治療選項，並釐清心中最在乎的事</div>
+        </div>
+        <div class="id-card" onclick="setRole('家屬')">
+          <div class="ic">👪</div><div class="t">我是家屬</div>
+          <div class="d">我想了解如何支持家人，並評估我們能提供的協助</div>
+        </div>
+        <div class="id-card" onclick="setRole('醫師帶著看')">
+          <div class="ic">🩺</div><div class="t">醫師帶著一起看</div>
+          <div class="d">與病人及家屬在診間共同檢視，進行結構化的共享決策討論</div>
+        </div>
+      </div>
+
+      <div class="crisis-box">
+        <div class="h">危機緊急求助</div>
+        <p>本網站僅為決策輔助工具，無法處理緊急危機。若您此刻感到難以承受的痛苦或有強烈的自傷念頭，請立即前往最近的醫院急診室，或馬上撥打 24 小時免付費安心專線 <strong>1925</strong>（依舊愛我）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 SAFETY GATE -->
+  <section class="page" data-step="1">
+    <div class="gate">
+      <div class="icon">🛡️</div>
+      <h2>安全與陪伴提醒</h2>
+      <p>了解新的治療選項可能會帶給您一絲希望，但也可能同時引發焦慮與不安的感受。請記住，任何治療都需要專業醫師的完整評估。</p>
+      <p><strong>如果您在閱讀過程中感覺非常痛苦，甚至無法保證自己的安全，請暫停閱讀。</strong>請立即聯絡您的醫療照護團隊，或撥打 <strong>1925</strong> 安心專線。在此刻尋求急診協助，是保護您大腦與生命最勇敢的決定。</p>
+      <p style="font-size:.84rem;color:var(--muted)">本網站為醫病共享決策輔助工具，並非藥品推廣素材，亦不提供緊急危機處置服務。最終處方決策由主治醫師依專業判斷裁量。</p>
+      <button class="btn btn-teal" style="margin-top:10px" onclick="go(2)">我已了解，繼續閱讀</button>
+    </div>
+  </section>
+
+  <!-- 2 KNOW TRD -->
+  <section class="page" data-step="2">
+    <div class="eyebrow"><span class="dot"></span>認識疾病</div>
+    <h2 class="page-title">頑固型憂鬱症（TRD）是什麼？</h2>
+    <p class="lead">如果您嘗試過兩種以上的抗憂鬱藥物，但情緒依然深陷痛苦，醫學上稱為「頑固型憂鬱症（TRD）」。這不是您不夠堅強，而是大腦需要不同路徑的協助。</p>
+
+    <h3>什麼是 TRD？</h3>
+    <p>在治療憂鬱症的漫長過程中，我們常常需要反覆嘗試才能找到最契合的藥物。如果您已經接受過兩次以上、劑量與時間都達到標準的傳統抗憂鬱藥物治療，但情緒、活力與絕望感依然沒有明顯改善，臨床上我們會將此狀態定義為「難治型」或「頑固型」憂鬱症（Treatment-Resistant Depression, TRD）。</p>
+    <p>面對 TRD，許多人會感到極度挫折，甚至產生「我是不是永遠好不起來了」的自責。我們想鄭重告訴您：<strong>這並不是因為您不夠努力，更不是您的錯。</strong></p>
+
+    <h3>為什麼藥物會「沒效」？</h3>
+    <p>最新研究指出，TRD 患者的大腦皮質活性與一般憂鬱症不同，具有更高的生物性致因與家族遺傳傾向。TRD 患者的一等親罹患該疾病的風險較一般人高出 <strong>9.16 倍</strong>。</p>
+    <p>這意味著，過去的藥物可能只是沒有對準您大腦目前最需要的<span class="em-blue">神經傳導路徑</span>（大腦中負責傳遞訊號的化學通道，不同路徑使用不同的化學物質，如血清素、麩胺酸等）。承認目前的治療遇到瓶頸，正是我們運用新科學尋找突破口的開始。</p>
+
+    <div class="note-family">
+      <div class="h">給家屬的話</div>
+      <p style="margin:0;font-size:.92rem">TRD 並非單純的心理調適問題，而是具有深層大腦生物學基礎的重度失調。請不要認為患者「不夠堅強、想太多」。研究顯示 TRD 具有高度的家族遺傳性，這代表它是一種真實的大腦疾病，需要醫學上的積極介入，而非單靠意志力就能克服。您的理解與支持，是患者最重要的力量來源。</p>
+    </div>
+  </section>
+
+  <!-- 3 WHY SPRAVATO -->
+  <section class="page" data-step="3">
+    <div class="eyebrow"><span class="dot"></span>治療選項</div>
+    <h2 class="page-title">為什麼現在會討論 Spravato？</h2>
+    <p class="lead">當傳統藥物無法及時緩解強烈的絕望或自傷念頭時，我們需要不同作用機轉的治療。Spravato（esketamine）透過調節大腦的<span class="em-blue">麩胺酸系統</span>（麩胺酸是大腦中最主要的興奮性神經傳導物質，與學習、記憶及神經可塑性密切相關），有機會帶來較快的症狀改善。它是眾多選項之一，而非唯一的解答。</p>
+
+    <div class="compare">
+      <div class="col trad">
+        <h4>傳統口服藥物</h4>
+        <div class="mech">調節 <b>血清素</b> 或正腎上腺素</div>
+        <div class="speed">見效需 2 至 6 週</div>
+      </div>
+      <div class="col spra">
+        <h4>Spravato（速開朗）</h4>
+        <div class="mech">調節 <b>麩胺酸</b>（NMDA 受體）</div>
+        <div class="speed">部分患者數小時至數天內見效</div>
+      </div>
+    </div>
+
+    <h3>詳細了解作用機轉的差異</h3>
+    <p>大多數您曾經服用過的傳統口服抗憂鬱藥物（如百憂解、千憂解等），主要是透過調節大腦中的血清素或正腎上腺素來發揮作用，這類機制通常需要兩到六週的時間才能讓您感受到明顯的進步。然而，當您正處於極度痛苦、甚至出現強烈自傷或自殺念頭的急性危機時，這幾週的等待往往顯得過於漫長且難以忍受。</p>
+    <p>Spravato（速開朗）是一種鼻噴劑，主成分為 Esketamine。它與您過去熟悉的藥物完全不同，主要作用於大腦的 <span class="em-blue">NMDA 受體</span> 與麩胺酸系統。臨床醫學研究發現，這種嶄新的機轉能促進神經元間的快速重新連結（增強神經可塑性），因此在部分患者身上，能在數小時至數天這段較短的時間內觀察到憂鬱症狀的緩解。</p>
+    <p>正因其具備相對快速的潛力，在您面臨高風險與急迫痛苦的此刻，醫師會將其列為我們必須探討的<strong>選項之一</strong>。</p>
+  </section>
+
+  <!-- 4 PROCESS -->
+  <section class="page" data-step="4">
+    <div class="eyebrow"><span class="dot"></span>實務流程</div>
+    <h2 class="page-title">Spravato 治療流程是什麼？</h2>
+    <p class="lead">Spravato 必須在醫療院所內、由醫護人員全程監督下使用，<strong>絕不能帶回家</strong>。用藥後需在醫院休息觀察至少兩小時，確認血壓與精神狀態穩定，且<strong>當天絕對禁止開車</strong>。</p>
+
+    <div class="grid2">
+      <div class="feat"><h4>① 特定地點與監督給藥</h4><p>治療必須在具備適當急救與監測設備的醫療院所（如凱旋醫院）內進行。您將在受過專業訓練的醫師或護理師面前，由您「親自」將藥物噴入鼻腔。</p></div>
+      <div class="feat"><h4>② 生理數值嚴格監測</h4><p>由於藥物可能會引起血壓短暫上升，醫療團隊會在每次用藥前測量您的基礎血壓。治療前兩小時建議避免進食，前三十分鐘避免飲水。</p></div>
+      <div class="feat"><h4>③ 強制兩小時留觀</h4><p>用藥後，您必須在院內安排的舒適空間休息至少兩小時。醫護人員會在給藥後第 40 分鐘及滿兩小時離開前，再次評估您的血壓與精神穩定度。</p></div>
+      <div class="feat"><h4>④ 交通安全絕對限制</h4><p>治療當天，您絕對不可自行開車、騎機車或操作任何危險機械。必須由家屬陪同或搭乘計程車、大眾運輸工具返家。</p></div>
+    </div>
+
+    <h3>為什麼需要這麼嚴格的規範？</h3>
+    <p>Spravato 並不像一般治療過敏的鼻噴劑可以讓您領藥回家自行使用。由於它屬於台灣法規規範的「第三級管制藥品」，為了防範潛在的濫用風險並確保您在治療期間的絕對安全，整個療程必須嚴格遵循衛生福利部的風險管理計畫（REMS）。藥師核對身分無誤後才會交付藥物，空瓶會由院方回收，無法帶回家。這些規範看似繁瑣，但每一項都是為了最大程度地保障您的安全。</p>
+  </section>
+
+  <!-- 5 BENEFITS -->
+  <section class="page" data-step="5">
+    <div class="eyebrow"><span class="dot"></span>潛在效益</div>
+    <h2 class="page-title">Spravato 可能帶來的幫助</h2>
+    <p class="lead">對於伴隨急性自殺想法的重鬱症成人，Spravato 合併口服藥物可能較快減輕憂鬱重擔。但它<strong>並非單一的萬能解法</strong>，無法取代住院，也<strong>無法保證對所有人有效</strong>。</p>
+
+    <div class="card tint-teal">
+      <h3 style="margin-top:0">我們期待的潛在效益</h3>
+      <p style="margin:0">它可能在相對較短的時間內，協助減輕如鉛塊般沉重的憂鬱感與絕望，讓您緊繃的大腦獲得一絲喘息的空間，重新找回面對危機的認知彈性與能量。</p>
+    </div>
+
+    <div class="card tint-coral">
+      <h3 style="margin-top:0">必須誠實面對的限制</h3>
+      <ul class="checklist">
+        <li>目前醫學界<strong>並不確知</strong> Spravato 是否能直接「預防自殺」或「永久消除自殺念頭」。</li>
+        <li>它<strong>絕對不能取代</strong>主治醫師認為保障您生命安全所必須的「精神科急性病房住院治療」。</li>
+        <li>它無法單獨發揮長期療效，您<strong>必須持續服用</strong>原有的口服抗憂鬱藥物。</li>
+        <li>如同所有醫療行為，有些患者反應顯著，但也有些患者覺得幫助有限。</li>
+      </ul>
+    </div>
+
+    <h3>適應症與核准範圍</h3>
+    <p>根據大型臨床試驗數據與台灣食品藥物管理署（TFDA）核准之適應症，Spravato 適用於與傳統口服抗憂鬱劑併用，以治療患有重鬱症且出現急性自殺想法或行為之成年患者。我們必須將其視為整體康復藍圖中的一塊拼圖，而非唯一的救生圈。</p>
+  </section>
+
+  <!-- 6 RISKS -->
+  <section class="page" data-step="6">
+    <div class="eyebrow"><span class="dot"></span>風險與副作用</div>
+    <h2 class="page-title">限制、副作用與禁忌症</h2>
+    <p class="lead">最常見的副作用包含<strong>解離</strong>（感覺不真實、彷彿靈魂出竅）、<strong>頭暈</strong>、<strong>鎮靜想睡</strong>與<strong>血壓暫時升高</strong>。這些反應通常在用藥當下發生並逐漸消退。</p>
+
+    <div class="card"><h4 style="color:var(--navy);margin-bottom:6px">解離現象<span class="tag common">常見</span></h4><p style="margin:0;font-size:.93rem">您可能會暫時感到與自己的身體或周遭環境脫節，感覺像在作夢、時間流逝變慢或變快、或者感覺聽覺與視覺變得遙遠。這聽起來令人不安，但它通常是短暫的，在醫院留觀的兩小時內大多會逐漸消退。</p></div>
+    <div class="card"><h4 style="color:var(--navy);margin-bottom:6px">中樞鎮靜與嗜睡<span class="tag common">常見</span></h4><p style="margin:0;font-size:.93rem">您可能會感到極度的困倦、無力或反應遲鈍。</p></div>
+    <div class="card"><h4 style="color:var(--navy);margin-bottom:6px">血壓顯著升高<span class="tag monitor">需監測</span></h4><p style="margin:0;font-size:.93rem">藥物會導致血壓急遽且短暫的上升，這也是反覆測量血壓的原因。若您本身有高血壓病史，請務必先告知醫師。</p></div>
+    <div class="card"><h4 style="color:var(--navy);margin-bottom:6px">其他常見副作用<span class="tag common">常見</span></h4><p style="margin:0;font-size:.93rem">頭暈、噁心、嘔吐、天旋地轉感（眩暈）、焦慮、或是突然感到非常快樂的欣快感。</p></div>
+
+    <div class="danger">
+      <div class="h">絕對禁忌症</div>
+      <p style="margin:0;font-size:.92rem">如果您有以下任何狀況，<strong>絕對禁止</strong>接受此項治療：</p>
+      <ul>
+        <li>曾有<strong>腦出血</strong>病史</li>
+        <li>患有<strong>動脈瘤</strong>等血管疾病（包含腦、胸、腹部）</li>
+        <li>患有<strong>動靜脈畸形</strong></li>
+        <li>目前正在<strong>懷孕或哺乳</strong></li>
+      </ul>
+    </div>
+
+    <h3>「解離」到底是什麼感覺？</h3>
+    <p>這是許多患者最感陌生與在意的反應。解離的主觀感受因人而異，但常見的描述包括：</p>
+    <ul class="checklist">
+      <li>感覺像在作夢，周遭事物變得不太真實</li>
+      <li>時間流逝的感覺變慢或變快</li>
+      <li>聽覺與視覺彷彿隔了一層紗</li>
+      <li>感覺自己的身體不太像是自己的</li>
+    </ul>
+    <p>這些副作用通常在噴藥後四十分鐘內達到高峰，並在休息留觀的兩小時內逐漸消散。醫療團隊會隨時在旁確保您的安全。</p>
+  </section>
+
+  <!-- 7 ALTERNATIVES -->
+  <section class="page" data-step="7">
+    <div class="eyebrow"><span class="dot"></span>選項比較</div>
+    <h2 class="page-title">替代方案與其他選項</h2>
+    <p class="lead">Spravato <strong>絕不是唯一的道路</strong>。在醫療決策的過程中，永遠有不同的策略可以組合。我們希望您在充分鳥瞰所有選項後，做出最符合您價值觀的決定。</p>
+
+    <div class="alt">
+      <h4>藥物策略調整與優化</h4>
+      <div class="desc">更換不同作用機制的抗憂鬱藥，或加入情緒穩定劑、第二代抗精神病藥物作為強化輔助。</div>
+      <div class="meta"><span>見效：<b>2-6 週</b></span><span>費用：<b>健保給付</b></span><span>侵入性：<b>低</b></span></div>
+      <div class="pc"><div class="pro">多數具備健保給付且可在家服藥</div><div class="con">見效時間可能仍需二至六週</div></div>
+    </div>
+
+    <div class="alt">
+      <h4>重覆式經顱磁刺激（rTMS）</h4>
+      <div class="desc">利用高強度磁場刺激大腦特定區域，屬非侵入性治療。</div>
+      <div class="meta"><span>見效：<b>2-3 週</b></span><span>費用：<b>自費（每次約數千元）</b></span><span>侵入性：<b>低</b></span></div>
+      <div class="pc"><div class="pro">副作用極低、不影響日常認知功能</div><div class="con">需完全自費，且需每週頻繁到院五次</div></div>
+    </div>
+
+    <div class="alt highlight">
+      <h4>Spravato（速開朗）鼻噴劑</h4>
+      <div class="desc">調節麩胺酸／NMDA 受體，於院內監督給藥，部分患者見效較快。</div>
+      <div class="meta"><span>見效：<b>數小時至數天</b></span><span>費用：<b>自費</b></span><span>侵入性：<b>低（需院內留觀）</b></span></div>
+      <div class="pc"><div class="pro">作用機轉不同，急性期有機會較快緩解</div><div class="con">伴隨解離、血壓上升風險，每次須留觀兩小時且當天禁開車</div></div>
+    </div>
+
+    <div class="alt">
+      <h4>電痙攣治療（ECT）</h4>
+      <div class="desc">在安全的全身麻醉下引發大腦微小痙攣，是醫學界公認對嚴重憂鬱症最快速且最有效的治療之一。</div>
+      <div class="meta"><span>見效：<b>數天至一週</b></span><span>費用：<b>健保給付</b></span><span>侵入性：<b>中高（需麻醉）</b></span></div>
+      <div class="pc"><div class="pro">健保給付、療效往往非常顯著</div><div class="con">需經歷麻醉風險，且可能伴隨短暫的記憶減退</div></div>
+    </div>
+
+    <div class="alt">
+      <h4>心理治療與會談</h4>
+      <div class="desc">透過臨床心理師協助您處理深層內在壓力與人際困境。</div>
+      <div class="meta"><span>見效：<b>數週至數月</b></span><span>費用：<b>部分健保／部分自費</b></span><span>侵入性：<b>低</b></span></div>
+      <div class="pc"><div class="pro">能培養長期的心理韌性</div><div class="con">無法在急性危機當下立刻改變大腦的神經化學失衡</div></div>
+    </div>
+
+    <div class="alt">
+      <h4>急性病房住院治療</h4>
+      <div class="desc">在保護性病房環境中接受全天候的醫療照護。</div>
+      <div class="meta"><span>見效：<b>即時保護</b></span><span>費用：<b>健保給付</b></span><span>侵入性：<b>高（住院）</b></span></div>
+      <div class="pc"><div class="pro">確保生命安全最直接且有效的防線</div><div class="con">需暫時離開日常生活環境</div></div>
+    </div>
+  </section>
+
+  <!-- 8 VALUE CLARIFICATION -->
+  <section class="page" data-step="8">
+    <div class="eyebrow"><span class="dot"></span>價值澄清</div>
+    <h2 class="page-title" id="vc-title">您心裡最在乎的是什麼？</h2>
+
+    <!-- patient form -->
+    <div id="vc-patient">
+      <div class="q-block">
+        <div class="q-title">您目前最迫切希望改善的困境是什麼？</div>
+        <div class="q-hint">請選擇一項最符合您目前感受的描述</div>
+        <div data-radio="p_struggle">
+          <label class="opt"><input type="radio" name="p_struggle" value="隨時會吞噬我的絕望與自傷念頭"> 隨時會吞噬我的絕望與自傷念頭</label>
+          <label class="opt"><input type="radio" name="p_struggle" value="沉重到完全無法下床的疲憊感"> 沉重到完全無法下床的疲憊感</label>
+          <label class="opt"><input type="radio" name="p_struggle" value="揮之不去的極度焦慮與緊繃"> 揮之不去的極度焦慮與緊繃</label>
+          <label class="opt"><input type="radio" name="p_struggle" value="大腦像當機一樣完全無法思考"> 大腦像當機一樣完全無法思考</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">選擇新治療時，您最在意的核心因素？</div>
+        <div class="q-hint">請選出最重要的 1-3 項（可複選）</div>
+        <div data-check="p_factors" data-max="3">
+          <label class="opt"><input type="checkbox" name="p_factors" value="見效速度"> 見效的速度（我極度痛苦，越快越好）</label>
+          <label class="opt"><input type="checkbox" name="p_factors" value="治療安全性"> 治療的安全性（我對副作用非常敏感）</label>
+          <label class="opt"><input type="checkbox" name="p_factors" value="過程便利性"> 過程的便利性（我不想頻繁請假跑醫院）</label>
+          <label class="opt"><input type="checkbox" name="p_factors" value="費用負擔"> 費用的負擔（我對自費項目感到極大壓力）</label>
+          <label class="opt"><input type="checkbox" name="p_factors" value="認知完整性"> 認知的完整性（我不能接受記憶力受損或影響工作）</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">對「解離」副作用的心理接受度</div>
+        <div class="q-hint">Spravato 可能會產生「解離」的副作用（感覺很不真實、像靈魂出竅或作夢）</div>
+        <div class="slider-row"><input type="range" min="1" max="10" value="5" id="p_dissoc" oninput="sv('p_dissoc')"><span class="slider-val" id="p_dissoc_v">5</span></div>
+        <div class="slider-ends"><span>1 — 極度恐懼，完全不想經歷</span><span>10 — 為了好起來願意忍受</span></div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">每次留觀兩小時且不能開車，您的執行意願？</div>
+        <div class="q-hint">關於每次治療必須在醫院強制留觀兩小時，且當天絕對不能自己開車或騎車</div>
+        <div data-radio="p_logistics">
+          <label class="opt"><input type="radio" name="p_logistics" value="完全沒問題，有家人能全程接送陪伴"> 完全沒問題，有家人能全程接送陪伴</label>
+          <label class="opt"><input type="radio" name="p_logistics" value="有點麻煩，但我能自己負擔計程車資解決"> 有點麻煩，但我能自己負擔計程車資解決</label>
+          <label class="opt"><input type="radio" name="p_logistics" value="很有困難，這會嚴重打亂我的工作與生活節奏"> 很有困難，這會嚴重打亂我的工作與生活節奏</label>
+          <label class="opt"><input type="radio" name="p_logistics" value="這是個無法克服的阻礙，我不想這麼麻煩"> 這是個無法克服的阻礙，我不想這麼麻煩</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">您目前對嘗試新治療的準備度</div>
+        <div class="q-hint">整體而言，您對嘗試新的治療方式有多大的意願？</div>
+        <div class="slider-row"><input type="range" min="1" max="10" value="5" id="p_ready" oninput="sv('p_ready')"><span class="slider-val" id="p_ready_v">5</span></div>
+        <div class="slider-ends"><span>1 — 完全不想嘗試</span><span>10 — 非常願意嘗試</span></div>
+      </div>
+    </div>
+
+    <!-- family form -->
+    <div id="vc-family" style="display:none">
+      <div class="q-block">
+        <div class="q-title">身為陪伴者，您內心最沉重的擔憂是什麼？</div>
+        <div class="q-hint">可複選</div>
+        <div data-check="f_worry">
+          <label class="opt"><input type="checkbox" name="f_worry" value="病人隨時可能發生意外"> 病人隨時可能發生意外，我防不勝防</label>
+          <label class="opt"><input type="checkbox" name="f_worry" value="新治療無效會讓病人崩潰"> 嘗試了昂貴的新治療如果不痛不癢，病人會徹底崩潰</label>
+          <label class="opt"><input type="checkbox" name="f_worry" value="副作用反而更危險"> 新治療的解離或血壓副作用反而讓病人更危險</label>
+          <label class="opt"><input type="checkbox" name="f_worry" value="醫療費用與照顧心力已快撐不住"> 長期下來的龐大醫療費用與請假照顧心力已讓我快撐不住了</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">每次需陪伴病人至醫院停留至少兩小時且需負責接送，您的配合度如何？</div>
+        <div data-radio="f_support">
+          <label class="opt"><input type="radio" name="f_support" value="可以全程穩定陪伴與接送"> 可以全程穩定陪伴與接送</label>
+          <label class="opt"><input type="radio" name="f_support" value="勉強可以請假或輪班安排"> 勉強可以請假或輪班安排</label>
+          <label class="opt"><input type="radio" name="f_support" value="無法配合陪同，病人必須自己搭計程車往返"> 無法配合陪同，病人必須自己搭計程車往返</label>
+          <label class="opt"><input type="radio" name="f_support" value="完全無法執行，我們沒有這個時間與心力"> 完全無法執行，我們沒有這個時間與心力</label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-title">您最想在門診中向醫師釐清的疑問是什麼？</div>
+        <div class="q-hint">請寫下您最想問的問題，醫師會在摘要頁看到</div>
+        <textarea id="f_question" placeholder="例如：解離副作用會不會讓病人更害怕？費用大概多少？"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 FAQ -->
+  <section class="page" data-step="9">
+    <div class="eyebrow"><span class="dot"></span>常見問題</div>
+    <h2 class="page-title">常見問題 FAQ</h2>
+    <p class="lead">點擊問題展開詳細解答。</p>
+    <div id="faqlist"></div>
+  </section>
+
+  <!-- 10 PREFERENCE -->
+  <section class="page" data-step="10">
+    <div class="eyebrow"><span class="dot"></span>治療傾向</div>
+    <h2 class="page-title">目前您的治療傾向</h2>
+    <p class="lead">經過前面的了解，您目前比較傾向哪個方向？這不是最終決定，只是幫助您和醫師在接下來的對話中有一個起點。無論您選擇什麼，都是完全合理的。</p>
+
+    <div class="q-block">
+      <div data-radio="pref">
+        <label class="opt"><input type="radio" name="pref" value="維持現狀或口服藥物調整"> 傾向維持現狀或單純口服藥物調整</label>
+        <label class="opt"><input type="radio" name="pref" value="非侵入性治療（rTMS）"> 傾向非侵入性治療（考慮自費 rTMS）</label>
+        <label class="opt"><input type="radio" name="pref" value="快速介入機制（Spravato）"> 傾向快速介入機制（考慮 Spravato 鼻噴劑，已理解法規限制）</label>
+        <label class="opt"><input type="radio" name="pref" value="最高保護性治療（住院/ECT）"> 傾向最高保護性治療（考慮住院或 ECT）</label>
+        <label class="opt"><input type="radio" name="pref" value="仍需進一步討論"> 目前仍陷入混亂，無法做決定（需要進一步討論）</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-title">其他想告訴醫師的話</div>
+      <textarea id="pref_note" placeholder="您可以在這裡寫下任何想法、疑問或擔憂..."></textarea>
+    </div>
+  </section>
+
+  <!-- 11 SUMMARY -->
+  <section class="page" data-step="11">
+    <div class="eyebrow"><span class="dot"></span>SDM 共享決策摘要</div>
+    <h2 class="page-title">SDM 共享決策摘要</h2>
+    <p class="lead">本摘要僅為醫病共享決策之輔助參考，不構成醫療處方建議。最終治療方案由主治醫師依專業判斷裁量。</p>
+    <div id="summary"></div>
+
+    <div class="crisis-box" style="margin-top:24px">
+      <div class="h">危機安全提醒</div>
+      <p>如果您在閱讀後感到非常痛苦，請立即撥打 24 小時安心專線 <strong>1925</strong>（依舊愛我），或前往最近的醫院急診室。</p>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+      <button class="btn btn-teal" onclick="window.print()">列印摘要</button>
+      <button class="btn btn-ghost" onclick="go(8)">返回修改</button>
+      <button class="btn btn-ghost" onclick="restart()">重新開始</button>
+    </div>
+  </section>
+
+  <!-- nav row -->
+  <div class="navrow" id="navrow">
+    <button class="btn btn-ghost" id="prevBtn" onclick="prev()">上一步</button>
+    <button class="btn btn-primary" id="nextBtn" onclick="next()">下一步</button>
+  </div>
+
+</div>
+</main>
+
+<footer class="site">
+  <b>高雄市立凱旋醫院 精神科｜醫病共享決策（SDM）輔助工具</b><br>
+  本平台並非特定藥品之商業推廣素材，所有資訊旨在促進醫病間之風險溝通與價值澄清。
+</footer>
+
+<script src="app.js"></script></body>
+</html>
